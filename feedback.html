@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnviroPredict | Feedback</title>
+    <meta name="description" content="Share your feedback to help us improve UrbanFlow.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-city"></i>
+                <span>EnviroPredict</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="features.html">Features</a></li>
+                <li><a href="ai-models.html">AI Models</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="ai-chat.html">AI Chat</a></li>
+                <li><a href="simulation.html">Simulation</a></li>
+                <li><a href="ecosystem.html">Ecosystem</a></li>
+                <li><a href="feedback.html" class="active">Feedback</a></li>
+                <li><a href="contact.html" class="btn btn-primary">Request Demo</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main style="padding-top: 80px;">
+        <section class="feedback-section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <div class="badge">Community Input</div>
+                    <h2>Help Us Improve</h2>
+                    <p>Your insights drive the evolution of our platform.</p>
+                </div>
+
+                <div class="contact-wrapper glass-card" style="max-width: 600px; margin: 0 auto;">
+                    <form class="feedback-form">
+                        <div class="form-group">
+                            <label for="fb-name">Name</label>
+                            <input type="text" id="fb-name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fb-email">Email</label>
+                            <input type="email" id="fb-email" placeholder="john@cityplanner.gov" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fb-rating">Rating</label>
+                            <div class="select-wrapper">
+                                <select id="fb-rating"
+                                    style="width:100%; padding:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:white;">
+                                    <option value="5" style="background:#0a192f;">⭐⭐⭐⭐⭐ - Excellent</option>
+                                    <option value="4" style="background:#0a192f;">⭐⭐⭐⭐ - Good</option>
+                                    <option value="3" style="background:#0a192f;">⭐⭐⭐ - Average</option>
+                                    <option value="2" style="background:#0a192f;">⭐⭐ - Poor</option>
+                                    <option value="1" style="background:#0a192f;">⭐ - Terrible</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="fb-message">Feedback</label>
+                            <textarea id="fb-message" rows="5" placeholder="What features should we build next?"
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-accent" style="width: 100%;">Submit Feedback</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 EnviroPredict. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

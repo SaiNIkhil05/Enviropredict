@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnviroPredict | Smart Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .solution-input-section {
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .solution-card {
+            background: linear-gradient(145deg, rgba(16, 30, 45, 0.9), rgba(10, 14, 23, 0.95));
+            border: 1px solid rgba(0, 242, 234, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            display: none;
+            /* Hidden by default */
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .solution-step {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: var(--secondary-color);
+            color: black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-city"></i>
+                <span>EnviroPredict</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="features.html">Features</a></li>
+                <li><a href="ai-models.html">AI Models</a></li>
+                <li><a href="solutions.html" class="active">Solutions</a></li>
+                <li><a href="ai-chat.html">AI Chat</a></li>
+                <li><a href="simulation.html">Simulation</a></li>
+                <li><a href="ecosystem.html">Ecosystem</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li style="display: flex; align-items: center;">
+                    <span class="user-name"
+                        style="margin-right: 15px; color: var(--secondary-color); font-weight: 600; font-size: 0.9rem;"></span>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main style="padding-top: 80px;">
+        <section class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <div class="badge">Problem Solver</div>
+                    <h2>Generate Custom Solutions</h2>
+                    <p>Tell us your specific challenge (Urban, Coding, or Productivity) and our AI will architect a
+                        solution plan.</p>
+                </div>
+
+                <div class="solution-input-section glass-card">
+                    <form id="solution-form">
+                        <div class="form-group">
+                            <label for="need-input"
+                                style="font-size: 1.1rem; color: var(--secondary-color); margin-bottom: 15px; display: block;">What
+                                do you need to solve?</label>
+                            <textarea id="need-input" rows="4"
+                                placeholder="e.g., 'I need to reduce traffic congestion in the city center' or 'How do I improved my coding focus?'"
+                                style="width: 100%; padding: 15px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; color: white; font-family: 'Inter'; font-size: 1rem;"
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-accent"
+                            style="width: 100%; display: flex; justify-content: center; align-items: center;">
+                            <i class="fa-solid fa-wand-magic-sparkles" style="margin-right: 10px;"></i> Generate Plan
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results Container -->
+                <div id="solution-output" class="solution-card">
+                    <h3 id="solution-title" style="color: white; margin-bottom: 5px;">Solution Title</h3>
+                    <div class="badge" id="solution-category"
+                        style="margin-bottom: 20px; background: rgba(52, 152, 219, 0.2); color: #3498db;">Category</div>
+
+                    <div id="solution-steps">
+                        <!-- Steps injected by JS -->
+                    </div>
+
+                    <div
+                        style="margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); font-size: 0.9rem;">
+                        <i class="fa-solid fa-check-circle" style="color: var(--secondary-color);"></i> AI Confidence
+                        Score: 98%
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Inline script for specific page logic (or move to solutions.js)
+        document.getElementById('solution-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('need-input').value;
+            const btn = e.target.querySelector('button');
+            const output = document.getElementById('solution-output');
+
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Analyzing...';
+            output.style.display = 'none';
+
+            try {
+                const res = await fetch('/api/solutions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ need: input })
+                });
+                const data = await res.json();
+
+                // Render Data
+                document.getElementById('solution-title').innerText = data.title;
+                document.getElementById('solution-category').innerText = data.category;
+
+                const stepsContainer = document.getElementById('solution-steps');
+                stepsContainer.innerHTML = '';
+
+                data.steps.forEach((step, index) => {
+                    stepsContainer.innerHTML += `
+                        <div class="solution-step">
+                            <div class="step-number">${index + 1}</div>
+                            <div>
+                                <h4 style="color: #e0e0e0; margin-bottom: 5px;">${step.phase}</h4>
+                                <p style="color: var(--text-muted); font-size: 0.95rem;">${step.action}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                output.style.display = 'block';
+
+            } catch (err) {
+                alert('Error generating solution.');
+                console.error(err);
+            } finally {
+                btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles" style="margin-right: 10px;"></i> Generate Plan';
+            }
+        });
+    </script>
+</body>
+
+</html>

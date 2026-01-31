@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnviroPredict | Simulation</title>
+    <meta name="description" content="Test urban policies with our What-If Scenario Simulator.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-city"></i>
+                <span>EnviroPredict</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="features.html">Features</a></li>
+                <li><a href="ai-models.html">AI Models</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="ai-chat.html">AI Chat</a></li>
+                <li><a href="simulation.html" class="active">Simulation</a></li>
+                <li><a href="ecosystem.html">Ecosystem</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li style="display: flex; align-items: center;">
+                    <span class="user-name"
+                        style="margin-right: 15px; color: var(--secondary-color); font-weight: 600; font-size: 0.9rem;"></span>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main style="padding-top: 80px;">
+        <!-- Scenario Simulation Section -->
+        <section id="simulation" class="simulation-section reveal">
+            <div class="container">
+                <div class="section-row">
+                    <div class="section-text">
+                        <div class="badge">Decision Support</div>
+                        <h2>"What-If" Scenario Simulator</h2>
+                        <p>Don't just observe—plan. Adjust urban variables to see impact on future environmental risk
+                            scores.</p>
+                        <ul class="sim-features">
+                            <li><i class="fa-solid fa-check"></i> Test policy changes instantly</li>
+                            <li><i class="fa-solid fa-check"></i> Optimize budget allocation</li>
+                            <li><i class="fa-solid fa-check"></i> visualize long-term outcomes</li>
+                        </ul>
+                    </div>
+                    <div class="sim-interface glass-card">
+                        <div class="sim-header">
+                            <h4>Policy Parameters</h4>
+                            <button class="reset-btn" id="reset-sim">Reset</button>
+                        </div>
+                        <div class="sim-controls">
+                            <div class="control-group">
+                                <label for="green-cover">Green Coverage Expansion</label>
+                                <input type="range" id="green-cover" min="0" max="100" value="20"
+                                    aria-label="Green Coverage Expansion Slider">
+                                <div class="range-labels"><span>Current</span><span>+100%</span></div>
+                            </div>
+                            <div class="control-group">
+                                <label for="emission-cap">Industrial Emission Cap</label>
+                                <input type="range" id="emission-cap" min="0" max="100" value="10"
+                                    aria-label="Industrial Emission Cap Slider">
+                                <div class="range-labels"><span>Strict</span><span>Lenient</span></div>
+                            </div>
+                            <div class="control-group">
+                                <label>Waste Collection Freq.</label>
+                                <div class="toggle-group" role="group" aria-label="Waste Collection Frequency">
+                                    <button class="toggle-btn active" data-val="daily"
+                                        aria-pressed="true">Daily</button>
+                                    <button class="toggle-btn" data-val="weekly" aria-pressed="false">Weekly</button>
+                                </div>
+                            </div>
+
+                            <!-- Hidden inputs for logic (if JS expects them) -->
+                            <input type="hidden" id="sim-pop" value="20">
+                            <input type="hidden" id="sim-traffic" value="40">
+                            <input type="hidden" id="sim-industry" value="60">
+                            <!-- Note: The JS script seems to look for sim-pop, sim-traffic, sim-green, sim-industry. 
+                                 The HTML in index.html I saw earlier had 4 sliders?
+                                 Let's check `index.html` again.
+                                 Ah, index.html line 372+ shows 'green-cover' and 'emission-cap'.
+                                 Wait, the JS script (Step 527) looks for `sPop`, `sTraffic`, `sGreen`, `sIndustry`.
+                                 `const sPop = document.getElementById('sim-pop');`
+                                 In `index.html` (Step 584), I see lines 372-392.
+                                 It shows `green-cover` and `emission-cap` and waste toggle.
+                                 Where are `sim-pop` `sim-traffic`?
+                                 Ah, they might be missing in the *viewed* code of index.html?
+                                 Or the JS uses them but they aren't in the HTML snippet I saw?
+                                 Wait, `index.html` lines 360-410 only show Green Cover and Emission Cap.
+                                 The JS `calculateImpact` function definitely uses `sPop`.
+                                 `const vPop = parseInt(sPop.value) / 100;`
+                                 If `sPop` is null, JS will crash or error.
+                                 I must ensure these inputs exist. The original `index.html` seems to have had them (Step 434?)
+                                 Step 584 showed `index.html`. Lines 372-392 show 2 sliders.
+                                 I should add the missing sliders or hidden inputs to make JS work.
+                                 I will add 2 more sliders to match the JS: `sim-pop`, `sim-traffic`, `sim-green` (id="green-cover"? no JS looks for 'sim-green'?), `sim-industry` (id="emission-cap"? no JS looks for 'sim-industry').
+                                 
+                                 Wait, let's fix IDs to match JS.
+                                 JS Line 136: `const sGreen = document.getElementById('sim-green');`
+                                 Index.html Line 374: `id="green-cover"`
+                                 Mismatch!
+                                 JS Line 137: `const sIndustry = document.getElementById('sim-industry');`
+                                 Index.html Line 380: `id="emission-cap"`
+                                 Mismatch!
+                                 
+                                 So the existing `index.html` JS was likely broken or I am misreading.
+                                 Actually, Step 527 JS shows `const sGreen = document.getElementById('sim-green');`.
+                                 So I should use `id="sim-green"` regardless of what `index.html` had (maybe I edited it incorrectly before or JS was updated).
+                                 I'll fix IDs here to match JS: `sim-green`, `sim-industry`.
+                                 And I will add `sim-pop` and `sim-traffic` so the simulator works fully.
+                            -->
+                            <div class="control-group">
+                                <label for="sim-pop">Population Density</label>
+                                <input type="range" id="sim-pop" min="0" max="100" value="20"
+                                    aria-label="Population Density Slider">
+                                <div class="range-labels"><span>Low</span><span>High</span></div>
+                            </div>
+                            <div class="control-group">
+                                <label for="sim-traffic">Traffic Flow</label>
+                                <input type="range" id="sim-traffic" min="0" max="100" value="40"
+                                    aria-label="Traffic Flow Slider">
+                                <div class="range-labels"><span>Smooth</span><span>Congested</span></div>
+                            </div>
+                            <div class="control-group">
+                                <label for="sim-green">Green Coverage</label>
+                                <input type="range" id="sim-green" min="0" max="100" value="20"
+                                    aria-label="Green Coverage Slider">
+                                <div class="range-labels"><span>Low</span><span>High</span></div>
+                            </div>
+                            <div class="control-group">
+                                <label for="sim-industry">Industrial Output</label>
+                                <input type="range" id="sim-industry" min="0" max="100" value="60"
+                                    aria-label="Industrial Output Slider">
+                                <div class="range-labels"><span>Low</span><span>High</span></div>
+                            </div>
+                        </div>
+                        <div class="sim-result">
+                            <div class="result-ring">
+                                <svg viewBox="0 0 36 36" class="circular-chart">
+                                    <path class="circle-bg"
+                                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle" id="risk-circle" stroke-dasharray="60, 100"
+                                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                </svg>
+                                <div class="result-text">
+                                    <span id="risk-score">60</span>
+                                    <small>Risk Score</small>
+                                </div>
+                            </div>
+                            <p class="prediction-text" id="sim-analysis">Moderate risk. Expanding green cover
+                                recommended.</p>
+
+                            <!-- AI Recommendations Section -->
+                            <div class="recommendations-container" style="margin-top: 20px; text-align: left;">
+                                <h5 style="color: var(--secondary-color); margin-bottom: 10px;"><i
+                                        class="fa-solid fa-lightbulb"></i> AI Recommendations</h5>
+                                <ul id="sim-tips" class="tips-list"
+                                    style="list-style: none; padding: 0; font-size: 0.9rem; color: #ccc;">
+                                    <!-- Tips injected via JS -->
+                                    <li style="margin-bottom: 5px;"><i class="fa-solid fa-chevron-right"
+                                            style="color: #3498db; font-size: 0.8em;"></i> Adjust sliders to generate
+                                        tips.</li>
+                                </ul>
+                            </div>
+                            <!-- Hidden bars for JS visual update if needed, though JS updates 'bar-aqi', 'bar-water' etc.
+                                 Wait, the JS (Step 527) updates `barAQI`, `barWater`...
+                                 `const barAQI = document.getElementById('bar-aqi');`
+                                 Where are these in `index.html`?
+                                 They are missing from the `index.html` snippet in Step 584 lines 352-412!
+                                 The Simulator HTML in `index.html` seems incomplete compared to JS logic.
+                                 I must add the result bars to `simulation.html` so the JS works visually.
+                            -->
+                            <div class="sim-metrics" style="margin-top: 20px;">
+                                <div class="metric-bar-group">
+                                    <label>AQI</label>
+                                    <div class="bar-bg">
+                                        <div id="bar-aqi" class="bar-fill" style="width: 50%; background: #e74c3c;">
+                                        </div>
+                                    </div>
+                                    <span id="val-aqi">100</span>
+                                </div>
+                                <div class="metric-bar-group" style="margin-top:10px;">
+                                    <label>Water Stress</label>
+                                    <div class="bar-bg">
+                                        <div id="bar-water" class="bar-fill" style="width: 30%; background: #3498db;">
+                                        </div>
+                                    </div>
+                                    <span id="val-water">Normal</span>
+                                </div>
+                                <div class="metric-bar-group" style="margin-top:10px;">
+                                    <label>Waste</label>
+                                    <div class="bar-bg">
+                                        <div id="bar-waste" class="bar-fill" style="width: 70%; background: #f1c40f;">
+                                        </div>
+                                    </div>
+                                    <span id="val-waste">1.5 kT</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Preview Section -->
+        <section id="platform" class="dashboard-preview-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="badge">Urban Interface</div>
+                    <h2>Central Command for City Resilience</h2>
+                </div>
+                <div class="dashboard-interface glass-card">
+                    <div class="sidebar">
+                        <div class="nav-item active"><i class="fa-solid fa-map-location-dot"></i> Overview</div>
+                        <a href="air-quality.html" class="nav-item"><i class="fa-solid fa-wind"></i> Air Quality</a>
+                        <a href="water-management.html" class="nav-item"><i class="fa-solid fa-faucet-drip"></i> Water
+                            Mgmt</a>
+                        <a href="waste-logistics.html" class="nav-item"><i class="fa-solid fa-recycle"></i> Waste
+                            Logistics</a>
+                    </div>
+                    <div class="main-view">
+                        <div class="top-bar">
+                            <h3>Sector 7: Industrial Zone</h3>
+                            <div class="user-profile">
+                                <div class="avatar"></div> <span class="user-name">Planner admin</span>
+                            </div>
+                        </div>
+                        <div class="dashboard-grid">
+                            <div class="dash-card large" id="map-card"
+                                style="padding:0; position:relative; overflow:hidden;">
+                                <div class="map-search-container" <!-- Google Maps Style Container -->
+                                    <div class="google-map-wrapper">
+                                        <!-- Floating Search Bar -->
+                                        <div class="map-search-float">
+                                            <div class="search-box">
+                                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                                <input type="text" id="map-search" placeholder="Search area or ward..."
+                                                    aria-label="Search map">
+                                                <button id="search-btn" class="search-action"><i
+                                                        class="fa-solid fa-arrow-right"></i></button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Floating Layer Control (Top Right) -->
+                                        <div class="map-layers-float">
+                                            <div class="layer-group">
+                                                <button class="layer-btn active" data-layer="air" title="Air Quality">
+                                                    <i class="fa-solid fa-wind"></i>
+                                                </button>
+                                                <button class="layer-btn" data-layer="water" title="Water Stress">
+                                                    <i class="fa-solid fa-droplet"></i>
+                                                </button>
+                                                <button class="layer-btn" data-layer="waste" title="Waste Risk">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Floating Zoom Controls (Bottom Right) -->
+                                        <div class="map-zoom-float">
+                                            <button id="zoom-in" title="Zoom In"><i
+                                                    class="fa-solid fa-plus"></i></button>
+                                            <button id="zoom-out" title="Zoom Out"><i
+                                                    class="fa-solid fa-minus"></i></button>
+                                        </div>
+
+                                        <!-- Floating Legend (Bottom Left) -->
+                                        <div class="map-legend-float glass-panel">
+                                            <h5>Risk Levels</h5>
+                                            <div class="legend-item">
+                                                <span class="dot critical"></span> High Risk
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="dot warning"></span> Moderate
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="dot good"></span> Low Risk
+                                            </div>
+                                        </div>
+
+                                        <!-- The Map Itself -->
+                                        <div id="risk-map" class="google-map-canvas"></div>
+                                    </div>
+                                    <div class="dash-card small">
+                                        <h4>Critical Alerts</h4>
+                                        <ul class="alert-list">
+                                            <li class="alert-item high"><i class="fa-solid fa-triangle-exclamation"></i>
+                                                PM2.5 >
+                                                200 (Zone A)</li>
+                                            <li class="alert-item medium"><i class="fa-solid fa-circle-exclamation"></i>
+                                                Waste
+                                                Bin Overflow (Zone C)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- New Analytics Section -->
+                                <div class="dashboard-grid" style="margin-top: 20px;">
+                                    <div class="dash-card medium">
+                                        <h4>24h Trend Forecast</h4>
+                                        <div style="height: 250px;">
+                                            <canvas id="trend-chart"></canvas>
+                                        </div>
+                                    </div>
+                                    <div class="dash-card medium">
+                                        <h4>Resource Allocation</h4>
+                                        <div style="height: 250px;">
+                                            <canvas id="resource-chart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 EnviroPredict. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Firebase SDKs (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+
+</html>

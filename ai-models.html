@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnviroPredict | AI Models</title>
+    <meta name="description" content="Technical deep-dive into EnviroPredict's AI forecasting algorithms.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-city"></i>
+                <span>EnviroPredict</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="features.html">Features</a></li>
+                <li><a href="ai-models.html" class="active">AI Models</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="ai-chat.html">AI Chat</a></li>
+                <li><a href="simulation.html">Simulation</a></li>
+                <li><a href="ecosystem.html">Ecosystem</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn btn-primary">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main style="padding-top: 80px;">
+        <section class="section-header" style="margin-top: 40px; margin-bottom: 40px;">
+            <div class="container">
+                <div class="badge">Under the Hood</div>
+                <h2>AI Forecasting Engine</h2>
+                <p>The proprietary algorithms powering our ward-level predictive intelligence.</p>
+            </div>
+        </section>
+
+        <!-- LSTM Section -->
+        <section class="features-section reveal">
+            <div class="container">
+                <div class="section-row">
+                    <div class="section-text">
+                        <h3><i class="fa-solid fa-wind" style="color: #3498db; margin-right: 10px;"></i> Air Quality
+                            Trends</h3>
+                        <h4 style="margin-top: 0; color: var(--text-muted); font-family: 'Roboto Mono', monospace;">
+                            Algorithm: LSTM via TensorFlow</h4>
+                        <p>We use <strong>Long Short-Term Memory (LSTM)</strong> recurrent neural networks to analyze
+                            time-series data from IoT sensors.</p>
+                        <ul class="sim-features">
+                            <li><i class="fa-solid fa-check"></i> <strong>Input:</strong> Historical PM2.5, NO2,
+                                Humidity, Wind Direction.</li>
+                            <li><i class="fa-solid fa-check"></i> <strong>Horizon:</strong> 72-hour rolling forecast.
+                            </li>
+                            <li><i class="fa-solid fa-check"></i> <strong>Accuracy:</strong> 94% vs ground truth in
+                                urban canyons.</li>
+                        </ul>
+                    </div>
+                    <div class="sim-interface glass-card"
+                        style="display: flex; align-items: center; justify-content: center; min-height: 300px; padding: 20px;">
+                        <canvas id="lstmChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Random Forest Section -->
+        <section class="features-section reveal" style="background: rgba(255,255,255,0.02);">
+            <div class="container">
+                <div class="section-row reverse">
+                    <div class="sim-interface glass-card"
+                        style="display: flex; align-items: center; justify-content: center; min-height: 300px; padding: 20px;">
+                        <canvas id="rfChart" style="max-height: 250px;"></canvas>
+                    </div>
+                    <div class="section-text">
+                        <h3><i class="fa-solid fa-droplet" style="color: #2ecc71; margin-right: 10px;"></i> Water Demand
+                        </h3>
+                        <h4 style="margin-top: 0; color: var(--text-muted); font-family: 'Roboto Mono', monospace;">
+                            Algorithm: Random Forest</h4>
+                        <p>Our <strong>Random Forest Classifier</strong> segments city wards into stress categories
+                            based on usage patterns and demographics.</p>
+                        <ul class="sim-features">
+                            <li><i class="fa-solid fa-check"></i> <strong>Features:</strong> Population density, pipe
+                                age, historical consumption.</li>
+                            <li><i class="fa-solid fa-check"></i> <strong>Output:</strong> Risk Levels (Low, Moderate,
+                                Critical).</li>
+                            <li><i class="fa-solid fa-check"></i> <strong>Latency:</strong> Real-time classification (<
+                                    200ms).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GNN Section -->
+        <section class="features-section reveal">
+            <div class="container">
+                <div class="section-row">
+                    <div class="section-text">
+                        <h3><i class="fa-solid fa-recycle" style="color: #f1c40f; margin-right: 10px;"></i> Waste
+                            Logistics</h3>
+                        <h4 style="margin-top: 0; color: var(--text-muted); font-family: 'Roboto Mono', monospace;">
+                            Algorithm: Graph Neural Networks</h4>
+                        <p><strong>Graph Neural Networks (GNNs)</strong> optimize waste collection routes by modeling
+                            the city as a dynamic graph of bins and trucks.</p>
+                        <ul class="sim-features">
+                            <li><i class="fa-solid fa-check"></i> <strong>Nodes:</strong> Smart bins (fill level),
+                                Trucks (capacity).</li>
+                            <li><i class="fa-solid fa-check"></i> <strong>Edges:</strong> Road segments (traffic
+                                weight).</li>
+                            <li><i class="fa-solid fa-check"></i> <strong>Optimization:</strong> Reduces fuel
+                                consumption by 30%.</li>
+                        </ul>
+                    </div>
+                    <div class="sim-interface glass-card"
+                        style="display: flex; align-items: center; justify-content: center; min-height: 300px; padding: 20px;">
+                        <canvas id="gnnChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 EnviroPredict. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+    <script src="js/ai-models-charts.js"></script>
+</body>
+
+</html>

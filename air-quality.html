@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnviroPredict | Air Quality</title>
+    <meta name="description" content="Real-time Air Quality Monitoring and Forecasting.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-city"></i>
+                <span>EnviroPredict</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="features.html">Features</a></li>
+                <li><a href="ai-models.html">AI Models</a></li>
+                <li><a href="ai-chat.html">AI Chat</a></li>
+                <li><a href="simulation.html">Simulation</a></li>
+                <li><a href="ecosystem.html">Ecosystem</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn btn-primary">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main style="padding-top: 80px;">
+        <section class="dashboard-preview-section" style="padding-top: 40px;">
+            <div class="container">
+                <div class="section-header" style="text-align: left; margin-bottom: 20px;">
+                    <div class="badge">Deep Dive</div>
+                    <h2>Air Quality Monitoring</h2>
+                    <p>Real-time tracking of PM2.5, CO2, and atmospheric pollutants.</p>
+                </div>
+
+                <div class="dashboard-interface glass-card" style="height: auto; min-height: 800px;">
+                    <div class="sidebar">
+                        <a href="simulation.html" class="nav-item"><i class="fa-solid fa-map-location-dot"></i>
+                            Overview</a>
+                        <div class="nav-item active"><i class="fa-solid fa-wind"></i> Air Quality</div>
+                        <a href="water-management.html" class="nav-item"><i class="fa-solid fa-faucet-drip"></i> Water
+                            Mgmt</a>
+                        <a href="waste-logistics.html" class="nav-item"><i class="fa-solid fa-recycle"></i> Waste
+                            Logistics</a>
+                    </div>
+                    <div class="main-view">
+
+                        <!-- KPI Row -->
+                        <div class="dashboard-grid"
+                            style="grid-template-columns: repeat(3, 1fr); margin-bottom: 20px; height: auto;">
+                            <div class="dash-card small" style="text-align: center;">
+                                <h4>Avg AQI</h4>
+                                <div style="font-size: 2.5rem; font-weight: 700; color: #e74c3c;">142</div>
+                                <small style="color: #e74c3c;">Unhealthy</small>
+                            </div>
+                            <div class="dash-card small" style="text-align: center;">
+                                <h4>PM2.5</h4>
+                                <div style="font-size: 2.5rem; font-weight: 700; color: #f1c40f;">45</div>
+                                <small>µg/m³</small>
+                            </div>
+                            <div class="dash-card small" style="text-align: center;">
+                                <h4>Wind Speed</h4>
+                                <div style="font-size: 2.5rem; font-weight: 700; color: #2ecc71;">12</div>
+                                <small>km/h NW</small>
+                            </div>
+                        </div>
+
+                        <!-- Map & Alerts -->
+                        <div class="dashboard-grid">
+                            <div class="dash-card large" id="map-card"
+                                style="padding:0; position:relative; overflow:hidden;">
+                                <!-- Google Maps Style Container -->
+                                <div class="google-map-wrapper">
+                                    <div class="map-search-float">
+                                        <div class="search-box">
+                                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                            <input type="text" id="map-search" placeholder="Locate sensor station..."
+                                                aria-label="Search map">
+                                            <button id="search-btn" class="search-action"><i
+                                                    class="fa-solid fa-arrow-right"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Only showing Air Layer -->
+                                    <div class="map-layers-float">
+                                        <div class="layer-group">
+                                            <button class="layer-btn active" data-layer="air" title="Air Quality">
+                                                <i class="fa-solid fa-wind"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="map-zoom-float">
+                                        <button id="zoom-in"><i class="fa-solid fa-plus"></i></button>
+                                        <button id="zoom-out"><i class="fa-solid fa-minus"></i></button>
+                                    </div>
+
+                                    <div id="risk-map" class="google-map-canvas"></div>
+                                </div>
+                            </div>
+
+                            <div class="dash-card small">
+                                <h4>Pollution Alerts</h4>
+                                <ul class="alert-list">
+                                    <li class="alert-item high"><i class="fa-solid fa-skull-crossbones"></i> NO2 Spike
+                                        (Sector 7)</li>
+                                    <li class="alert-item medium"><i class="fa-solid fa-car-side"></i> High Traffic Smog
+                                        (Downtown)</li>
+                                    <li class="alert-item low"><i class="fa-solid fa-industry"></i> Factory Emission
+                                        Baseline</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Charts -->
+                        <div class="dashboard-grid" style="margin-top: 20px;">
+                            <div class="dash-card medium">
+                                <h4>24h PM2.5 Forecast</h4>
+                                <div style="height: 250px;">
+                                    <canvas id="trend-chart"></canvas>
+                                </div>
+                            </div>
+                            <div class="dash-card medium">
+                                <h4>Source Breakdown</h4>
+                                <div style="height: 250px; display:flex; align-items:center; justify-content:center;">
+                                    <!-- Simple Placeholder for Pie Chart -->
+                                    <canvas id="source-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 EnviroPredict. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Firebase SDKs (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+
+    <script src="js/auth.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/charts.js"></script>
+    <script>
+        // Inline script to specialize the chart for Air Quality
+        document.addEventListener("DOMContentLoaded", () => {
+            // Re-render source chart if charts.js doesn't handle it
+            const ctx = document.getElementById('source-chart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Vehicles', 'Industry', 'Construction', 'Other'],
+                        datasets: [{
+                            data: [45, 30, 15, 10],
+                            backgroundColor: ['#e74c3c', '#f1c40f', '#95a5a6', '#2ecc71']
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
